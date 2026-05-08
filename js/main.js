@@ -14,8 +14,9 @@
 
     };
 	
-	var str ="歡迎光臨 請支援輸贏";
-	window.alert(str);
+	alert('歡迎光臨AI機器人介紹網');
+
+
 
    /* preloader
     * -------------------------------------------------- */
@@ -53,7 +54,7 @@
 
         const hdr = document.querySelector('.s-header');
         const hero = document.querySelector('#intro');
-        let triggerHeight;
+        let triggerHeight=0;
 
         if (!(hdr && hero)) return;
 
@@ -129,43 +130,43 @@
 
 
     /* highlight active menu link on pagescroll
-    * ------------------------------------------------------ */
-    const ssScrollSpy = function() {
+ * ------------------------------------------------------ */
+const ssScrollSpy = function() {
 
-        const sections = document.querySelectorAll('.target-section');
+    const sections = document.querySelectorAll('.target-section');
 
-        // Add an event listener listening for scroll
-        window.addEventListener('scroll', navHighlight);
+    // Add an event listener listening for scroll
+    window.addEventListener('scroll', navHighlight);
 
-        function navHighlight() {
-        
-            // Get current scroll position
-            let scrollY = window.pageYOffset;
-        
-            // Loop through sections to get height(including padding and border), 
-            // top and ID values for each
-            sections.forEach(function(current) {
-                const sectionHeight = current.offsetHeight;
-                const sectionTop = current.offsetTop - 50;
-                const sectionId = current.getAttribute('id');
-            
-               /* If our current scroll position enters the space where current section 
-                * on screen is, add .current class to parent element(li) of the thecorresponding 
-                * navigation link, else remove it. To know which link is active, we use 
-                * sectionId variable we are getting while looping through sections as 
-                * an selector
-                */
-                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-                    document.querySelector('.s-header__nav a[href*=' + sectionId + ']').parentNode.classList.add('current');
-                } else {
-                    document.querySelector('.s-header__nav a[href*=' + sectionId + ']').parentNode.classList.remove('current');
-                }
-            });
-        }
+    function navHighlight() {
 
-    }; // end ssScrollSpy
+        // Get current scroll position
+        let scrollY = window.pageYOffset;
 
+        // Loop through sections
+        sections.forEach(function(current) {
 
+            const sectionHeight = current.offsetHeight;
+            const sectionTop = current.offsetTop - 50;
+            const sectionId = current.getAttribute('id');
+
+            const navLink = document.querySelector(
+                '.s-header__nav a[href*="' + sectionId + '"]'
+            );
+
+            if (!navLink) return;
+
+            if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                navLink.parentNode.classList.add('current');
+            } else {
+                navLink.parentNode.classList.remove('current');
+            }
+
+        });
+
+    }
+
+}; // end ssScrollSpy
    /* masonry
     * ------------------------------------------------------ */
      const ssMasonry = function() {
@@ -268,7 +269,7 @@ function hasError(field) {
         }
 
         // 顯示已收到訊息
-        alert('已收到回覆但不會改^^');
+        alert('感謝您的回饋！^^');
 
         // 可選：重設表單
         mcForm.reset();
